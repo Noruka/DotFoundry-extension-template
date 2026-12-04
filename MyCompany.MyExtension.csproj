@@ -7,7 +7,7 @@
     <PackageId>mycompany.myextension</PackageId>
     <Version>1.0.0</Version>
     <Authors>MyCompany</Authors>
-    <Description>Mi extensión de DotFoundry.</Description>
+    <Description>My DotFoundry extension.</Description>
     <!-- La etiqueta con la que las galerías públicas (nuget.org) listan las extensiones: Extension gallery busca tags:dotfoundry-extension. -->
     <PackageTags>dotfoundry-extension</PackageTags>
     <IsPackable>true</IsPackable>
