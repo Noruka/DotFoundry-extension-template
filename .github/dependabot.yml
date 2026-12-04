@@ -1,0 +1,20 @@
+# Weekly updates of the NuGet packages (DotFoundry.Sdk, DotFoundry.Testing, test tools) and of the workflow actions.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dotfoundry:
+        patterns: ['DotFoundry.*']
+      test-tools:
+        patterns: ['xunit*', 'Microsoft.NET.Test.Sdk']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
