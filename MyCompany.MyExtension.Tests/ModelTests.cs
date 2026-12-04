@@ -2,7 +2,7 @@ using DotFoundry.Testing;
 
 namespace MyCompany.MyExtension.Tests;
 
-/// <summary>Sin base de datos: la extensión compila como la compila la plataforma y su paquete pasa la validación de «Extensions».</summary>
+/// <summary>No database: the extension compiles as the platform compiles it, and its package passes the Extensions validation.</summary>
 public class ModelTests
 {
     [Fact]
