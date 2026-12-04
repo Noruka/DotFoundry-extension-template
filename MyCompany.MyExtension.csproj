@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- El id del paquete es el id de la extensión: la plataforma los compara al validar. -->
+    <PackageId>mycompany.myextension</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>MyCompany</Authors>
+    <Description>Mi extensión de DotFoundry.</Description>
+    <!-- La etiqueta con la que las galerías públicas (nuget.org) listan las extensiones: Extension gallery busca tags:dotfoundry-extension. -->
+    <PackageTags>dotfoundry-extension</PackageTags>
+    <IsPackable>true</IsPackable>
+    <!-- dotnet build deja también el .nupkg en bin/<configuración> (las pruebas del paquete lo buscan ahí); dotnet pack sigue funcionando. -->
+    <GeneratePackageOnBuild Condition="'$(_IsPacking)' != 'true'">true</GeneratePackageOnBuild>
+    <!-- El proyecto de pruebas vive dentro de esta carpeta, pero no es parte de la extensión. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);MyCompany.MyExtension.Tests/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="DotFoundry.Sdk" Version="0.1.0" />
+  </ItemGroup>
+</Project>
