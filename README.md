@@ -1,80 +1,83 @@
-# Plantilla de extensión de DotFoundry
+# DotFoundry extension template
 
-Punto de partida para una extensión de [DotFoundry](https://github.com/Noruka/DotFoundry): una librería de clases que
-solo referencia el paquete `DotFoundry.Sdk` y se instala en un entorno como `.nupkg`. Es lo mismo que genera
-`dotnet new dotfoundry-extension` o el asistente `dotnet dotfoundry new`, ya creado con un nombre de ejemplo.
+Starting point for a [DotFoundry](https://github.com/Noruka/DotFoundry) extension: a class library that references only
+the `DotFoundry.Sdk` package and is installed into an environment as a `.nupkg`. It is the same output that
+`dotnet new dotfoundry-extension` or the `dotnet dotfoundry new` wizard produce, already created with a sample name.
 
-## Usar la plantilla
+## Using the template
 
-1. Pulsa **Use this template** en GitHub y clona tu repositorio nuevo.
-2. Dale nombre a la extensión: `./rename.sh Contoso.Sales` (el id del paquete será `contoso.sales`; pasa otro como
-   segundo argumento). En Windows, desde Git Bash o WSL.
-3. `dotnet test --project Contoso.Sales.Tests` y `dotnet pack -c Release`.
+1. Click **Use this template** on GitHub and clone your new repository.
+2. Name your extension: `./rename.sh Contoso.Sales` (the package id becomes `contoso.sales`; pass a different one as
+   the second argument). On Windows, run it from Git Bash or WSL.
+3. `dotnet test --project Contoso.Sales.Tests` and `dotnet pack -c Release`.
 
-¿Prefieres la línea de comandos? `dotnet tool install -g DotFoundry.Tool` y `dotnet dotfoundry new` pregunta nombre, id,
-editor, versión y si quieres el ejemplo y las pruebas. Las extensiones completas de ejemplo están en
-[DotFoundry-samples](https://github.com/Noruka/DotFoundry-samples).
+Prefer the command line? Run `dotnet tool install -g DotFoundry.Tool` and then `dotnet dotfoundry new`, which asks for
+the name, id, publisher, version and whether you want the sample code and the tests. Or install the template with
+`dotnet new install DotFoundry.Templates` and run `dotnet new dotfoundry-extension -n Contoso.Sales`. Complete sample
+extensions are in [DotFoundry-samples](https://github.com/Noruka/DotFoundry-samples).
 
-El código de esta plantilla es MIT-0 (`LICENSE`): lo que crees a partir de ella es tuyo, con la licencia que quieras.
+The DotFoundry technical documentation is in [`docs/`](https://github.com/Noruka/DotFoundry/tree/master/docs) of the
+main repository and is written in Spanish.
+
+The code in this template is MIT-0 (`LICENSE`): whatever you build from it is yours, under any license you choose.
 
 ---
 
 # MyCompany.MyExtension
 
-Mi extensión de DotFoundry.
+My DotFoundry extension.
 
-Declara tablas (`Item.cs`, `ItemCategory.cs`) y páginas (`ItemPages.cs`) con atributos de C#; la
-plataforma crea el esquema y pinta la lista y la ficha. `Item.CategoryCode` es una relación (`[TableRelation]`: clave
-foránea y desplegable con búsqueda) y `ItemCategory.ItemCount` un campo calculado (`[FlowField]` + `[FlowFilter]`: una
-subconsulta, sin columna). Los métodos con `[PageAction]` de una página son sus acciones: salen en la barra de acciones
-(promocionadas) o en el menú de su área, corren en su propia transacción y reciben la selección o la fila.
+It declares tables (`Item.cs`, `ItemCategory.cs`) and pages (`ItemPages.cs`) with C# attributes; the platform creates
+the schema and renders the list and the card. `Item.CategoryCode` is a relation (`[TableRelation]`: a foreign key and a
+dropdown with search) and `ItemCategory.ItemCount` is a calculated field (`[FlowField]` + `[FlowFilter]`: a subquery,
+no column). The `[PageAction]` methods of a page are its actions: they appear in the action bar (promoted) or in their
+area's menu, run in their own transaction and receive the selection or the row.
 
 ```bash
-dotnet pack -c Release          # produce bin/Release/mycompany.myextension.1.0.0.nupkg
+dotnet pack -c Release          # produces bin/Release/mycompany.myextension.1.0.0.nupkg
 ```
 
-`dotnet build` también deja el paquete en `bin/Debug`, que es el que comprueban las pruebas.
+`dotnet build` also leaves the package in `bin/Debug`, which is the one the tests check.
 
-Sube el `.nupkg` en **Extensions** (`Ctrl+K` → Extensions) de tu entorno DotFoundry: se valida en segundo plano y, si es
-válido, se instala sin reiniciar.
+Upload the `.nupkg` on the **Extensions** page (`Ctrl+K` → Extensions) of your DotFoundry environment: it is validated
+in the background and, if valid, installed without a restart.
 
-## Pruebas
+## Tests
 
-`MyCompany.MyExtension.Tests` (si creaste el proyecto sin `--tests false`) prueba la extensión con el kit `DotFoundry.Testing` y
-xUnit v3. `ModelTests` no necesita nada: comprueba que el modelo compila sin errores `DF` y que el `.nupkg` pasa la misma
-validación que en **Extensions**.
-`ItemTests` instala la extensión en una plataforma de verdad, con una base de datos
-nueva por clase de pruebas en el PostgreSQL de `DOTFOUNDRY_TEST_PG` (una conexión que pueda crear bases de datos), y usa
-las páginas como una persona: abre la ficha, rellena campos (cada uno se valida al salir, como en la web), ejecuta
-acciones de la lista y comprueba lo guardado.
+`MyCompany.MyExtension.Tests` (unless you created the project with `--tests false`) tests the extension with the
+`DotFoundry.Testing` kit and xUnit v3. `ModelTests` needs nothing: it checks that the model compiles without `DF`
+errors and that the `.nupkg` passes the same validation as on **Extensions**.
+`ItemTests` installs the extension on a real platform, with a fresh database per test class in the PostgreSQL given by
+`DOTFOUNDRY_TEST_PG` (a connection that can create databases), and uses the pages the way a person would: it opens the
+card, fills in fields (each one is validated on leaving it, as in the web UI), runs list actions and checks what was
+saved.
 
 ```bash
 export DOTFOUNDRY_TEST_PG="Host=localhost;Username=postgres;Password=postgres"
 dotnet test --project MyCompany.MyExtension.Tests
 ```
 
-Sin `DOTFOUNDRY_TEST_PG`, las pruebas con base de datos se saltan (`DF0300`) y las del modelo se ejecutan igual. La guía
-completa del kit (sesiones con usuario y permisos, reloj, servicios sustituidos, jobs, eventos y los códigos
-`DF0300`–`DF0309`) está en la documentación de DotFoundry, «Pruebas de extensiones».
+Without `DOTFOUNDRY_TEST_PG`, the database tests are skipped (`DF0300`) and the model tests still run. The full guide
+to the kit (sessions with a user and permissions, clock, replaced services, jobs, events and the codes
+`DF0300`–`DF0309`) is in the DotFoundry documentation, "Pruebas de extensiones" (in Spanish).
 
-## Traducciones
+## Translations
 
-Los textos se escriben en inglés y ese texto es la clave de la traducción: los captions de tablas, campos, páginas y
-acciones, los grupos y ayudas de las páginas y los mensajes. Cada idioma es un fichero
-`Translations/{Ensamblado}.{idioma}.json` (aquí `Translations/MyCompany.MyExtension.es.json`), un objeto plano
-`{ "texto en inglés": "traducción" }`; el paquete `DotFoundry.Sdk` lo incrusta en el ensamblado sin tocar el
-`.csproj`. Lo que falta sale en inglés.
+Texts are written in English, and that English text is the translation key: captions of tables, fields, pages and
+actions, page groups and tooltips, and messages. Each language is a file `Translations/{Assembly}.{language}.json`
+(here `Translations/MyCompany.MyExtension.es.json`), a flat object `{ "English text": "translation" }`; the `DotFoundry.Sdk`
+package embeds it in the assembly without touching the `.csproj`. Anything missing is shown in English.
 
-Los captions y los textos de las páginas se traducen solos desde los metadatos. Los mensajes (excepciones, avisos de
-las acciones) pasan por `T("…", args)` con `using static DotFoundry.Globalization.Translations;`, con huecos `{0}` en
-lugar de interpolación: `T("Item {0} is blocked.", item.No)`.
+Captions and page texts are translated automatically from the metadata. Messages (exceptions, action notifications)
+go through `T("…", args)` with `using static DotFoundry.Globalization.Translations;`, using `{0}` placeholders instead
+of string interpolation: `T("Item {0} is blocked.", item.No)`.
 
-La herramienta del SDK `dotfoundry-translations` (dotnet tool, en `tools/DotFoundry.Translations`) genera o actualiza el
-fichero a partir del ensamblado compilado y de las llamadas a `T`, conservando lo ya traducido; con `--check` no
-escribe nada y falla si queda algún texto sin traducir:
+The SDK tool `dotfoundry-translations` (a dotnet tool, package `DotFoundry.Translations`) creates or updates the file
+from the compiled assembly and the `T` calls, keeping existing translations; with `--check` it writes nothing and fails
+if any text is left untranslated:
 
 ```bash
 dotnet build
-dotfoundry-translations . --lang es           # añade los textos nuevos con el valor vacío
-dotfoundry-translations . --lang es --check   # para la compilación o las pruebas
+dotfoundry-translations . --lang es           # adds new texts with an empty value
+dotfoundry-translations . --lang es --check   # for the build or the tests
 ```
