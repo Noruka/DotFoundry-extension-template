@@ -1,0 +1,9 @@
+{
+  "defaultTarget": "local",
+  "targets": {
+    "local": {
+      "url": "https://localhost:7501",
+      "environment": "default/sandbox"
+    }
+  }
+}

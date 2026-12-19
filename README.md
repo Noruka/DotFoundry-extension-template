@@ -25,7 +25,7 @@ The code in this template is MIT-0 (`LICENSE`): whatever you build from it is yo
 
 # MyCompany.MyExtension
 
-My DotFoundry extension.
+A DotFoundry extension.
 
 It declares tables (`Tables/Item.Table.cs`, `Tables/ItemCategory.Table.cs`) and pages (`Pages/ItemList.Page.cs`,
 `Pages/ItemCard.Page.cs`…) with C# attributes; the platform creates the schema and renders the list and the card.
@@ -70,7 +70,15 @@ dotnet pack -c Release          # produces bin/Release/mycompany.myextension.1.0
 
 `dotnet build` also leaves the package in `bin/Debug`, which is the one the tests check.
 
-Upload the `.nupkg` on the **Extensions** page (`Ctrl+K` → Extensions) of your DotFoundry environment: it is validated
+While developing, publish to the sandbox of `dotfoundry.json` in one step: it checks, packs, uploads and installs the
+extension (the first time, the browser opens to sign in and allow it). In VS Code, F5 does the same and attaches the
+debugger; in Rider or Visual Studio, run the **DotFoundry: publish** profile.
+
+```bash
+dotnet dotfoundry publish        # or Ctrl+Shift+B / F5 in VS Code
+```
+
+For other environments, upload the `.nupkg` on the **Extensions** page (`Ctrl+K` → Extensions) of your DotFoundry environment: it is validated
 in the background and, if valid, installed without a restart.
 
 ## Tests
