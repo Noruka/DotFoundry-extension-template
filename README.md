@@ -30,7 +30,7 @@ A DotFoundry extension.
 It declares tables (`Tables/Item.Table.cs`, `Tables/ItemCategory.Table.cs`) and pages (`Pages/ItemList.Page.cs`,
 `Pages/ItemCard.Page.cs`…) with C# attributes; the platform creates the schema and renders the list and the card.
 `Item.CategoryCode` is a relation (`[TableRelation]`: a foreign key and a dropdown with search) and
-`ItemCategory.ItemCount` is a calculated field (`[FlowField]` + `[FlowFilter]`: a subquery, no column). The
+`ItemCategory.ItemCount` is a FlowField (`[Computed]` + `Count<Item>(…)` in `IComputedFields<T>`: a subquery, no column). The
 `[PageAction]` methods of a page are its actions: they appear in the action bar (promoted) or in their area's menu, run
 in their own transaction and receive the selection or the row.
 
@@ -55,6 +55,8 @@ One object per file, in a folder per object type, and the type in the file name:
 | Integration event | `Events/` | `ItemBlocked.Event.cs` |
 | Event subscriber | `EventSubscribers/` | `ItemEvents.EventSubscriber.cs` |
 | Job | `Jobs/` | `RecalculatePricesJob.Job.cs` |
+| Error fix (`IErrorFix`) | `ErrorFixes/` | `UnblockItem.ErrorFix.cs` |
+| Notification handler (`INotificationHandler`) | `NotificationHandlers/` | `RaiseCreditLimit.NotificationHandler.cs` |
 | Install and upgrade (`ExtensionLifecycle`) | `Lifecycle/` | `ItemsLifecycle.Lifecycle.cs` |
 | Interface | `Interfaces/` | `IPricing.Interface.cs` |
 | Service or other code | `Services/` | `Pricing.Service.cs` |
@@ -99,6 +101,16 @@ dotnet test --project MyCompany.MyExtension.Tests
 Without `DOTFOUNDRY_TEST_PG`, the database tests are skipped (`DF0300`) and the model tests still run. The full guide
 to the kit (sessions with a user and permissions, clock, replaced services, jobs, events and the codes
 `DF0300`–`DF0309`) is in the DotFoundry documentation, "Extension testing".
+
+## Continuous integration
+
+`.github/workflows/check.yml` runs on every push and pull request: it installs the DotFoundry tool, runs
+`dotnet dotfoundry check -c Release` and the tests against a PostgreSQL service. The check compiles the model like the
+platform, checks the APIs the extension uses and compares it with the last version published on nuget.org: removing
+or changing something that other extensions or API clients use fails unless the major version goes up, and a table or
+field that would lose data fails always. Before the first version is published there is nothing to compare; for a private
+feed, add `--source <feed URL>` to the check. The DotFoundry documentation, "Breaking changes between versions", has the
+details.
 
 ## Translations
 
