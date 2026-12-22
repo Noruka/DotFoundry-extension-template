@@ -39,7 +39,7 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Install the DotFoundry tool
-        run: dotnet tool install --global DotFoundry.Tool --version 0.5.0
+        run: dotnet tool install --global DotFoundry.Tool --version 0.6.0
 
       - name: Check against the last published version
         run: dotnet dotfoundry check MyCompany.MyExtension.csproj -c Release
